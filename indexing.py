@@ -30,11 +30,11 @@ async def main():
         )
     except Exception:
         print("Table already exists. Skipping creation.")
-    embedding = OpenAIEmbeddings(model="text-embedding-3-small")
+    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
     vectorstore = await PGVectorStore.create(
         engine=pg_engine,
         table_name=TABLE_NAME,
-        embedding_service=embedding,
+        embedding_service=embeddings,
         metadata_columns=["location", "topic"],
     )
     loader = DirectoryLoader("./data/", glob="**/*.pdf", loader_cls=PyPDFLoader)
