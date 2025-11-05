@@ -8,5 +8,6 @@ dependencies = [
     "langchain>=1.0.3",
     "langchain-community>=0.4.1",
     "langchain-openai>=1.0.2",
+    "langchain-postgres>=0.0.16",
     "pypdf>=6.1.3",
 ]
