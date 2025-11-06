@@ -1,6 +1,6 @@
 import asyncio
-from langchain.agents.middleware import dynamic_prompt
 from langchain.agents import create_agent
+from langchain.agents.middleware import dynamic_prompt
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_postgres import PGEngine, PGVectorStore
 
@@ -38,8 +38,7 @@ async def main():
         return system_message
 
     llm = ChatOpenAI(
-        model="gpt-5-nano",
-        max_tokens=1000,
+        model="gpt-5-nano"
     )
     agent = create_agent(
         model=llm,
