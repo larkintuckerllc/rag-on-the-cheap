@@ -4,6 +4,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_postgres import PGEngine, Column, PGVectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+
 POSTGRES_USER = "langchain"
 POSTGRES_PASSWORD = "langchain"
 POSTGRES_HOST = "localhost"
@@ -30,11 +31,11 @@ async def main():
         )
     except Exception:
         print("Table already exists. Skipping creation.")
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+    embedding = OpenAIEmbeddings(model="text-embedding-3-small")
     vectorstore = await PGVectorStore.create(
         engine=pg_engine,
         table_name=TABLE_NAME,
-        embedding_service=embeddings,
+        embedding_service=embedding,
         metadata_columns=["location", "topic"],
     )
     loader = DirectoryLoader("./data/", glob="**/*.pdf", loader_cls=PyPDFLoader)
